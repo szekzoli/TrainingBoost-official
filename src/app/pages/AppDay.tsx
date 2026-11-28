@@ -213,7 +213,7 @@ function DayPage() {
     } catch (e) {
       toast.error(
         e instanceof AppApiError && e.kind === 'missing_function'
-          ? 'Az ismétlés a szerveren még nincs bekapcsolva (012-es SQL).'
+          ? 'Az ismétlés most nem érhető el. Próbáld meg később, vagy szólj Zolinak.'
           : 'Nem sikerült. Próbáld újra.',
       );
     } finally {
@@ -239,7 +239,7 @@ function DayPage() {
         kind === 'network'
           ? 'Az edzés törléséhez internet kell (és hogy minden korábbi módosítás felmenjen). Próbáld újra kicsit később.'
           : kind === 'missing_function'
-            ? 'A törlés a szerveren még nincs bekapcsolva (010-es SQL).'
+            ? 'A törlés most nem érhető el. Próbáld meg később, vagy szólj Zolinak.'
             : 'Nem sikerült törölni. Próbáld újra.',
       );
     } finally {

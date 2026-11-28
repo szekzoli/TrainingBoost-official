@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { NextWorkoutButton } from '../components/app/NextWorkoutButton';
+import { ChallengeCard } from '../components/app/ChallengeCard';
 import { CalendarDays, Check, ChevronRight, ClipboardList, TrendingUp } from 'lucide-react';
 import { useSession } from '../components/app/session';
 import { isDayDone, weeksOf } from '../components/app/plan-utils';
@@ -96,6 +97,8 @@ export default function AppHome() {
           )
         )}
       </section>
+
+      <ChallengeCard plan={plan} logs={logs} />
 
       <Link to="/app/program" className="flex min-h-14 items-center gap-3 border border-app-navy/15 px-4 active:bg-app-navy/5">
         <ClipboardList className="size-5 text-app-teal" />

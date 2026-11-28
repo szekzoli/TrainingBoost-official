@@ -4,6 +4,7 @@ import { Clock, Flame, ListChecks, Trophy, TrendingUp, X } from 'lucide-react';
 import type { PlanData, PlanDay, WorkoutLog } from '../../../lib/app-api';
 import { ShareButton } from './ShareButton';
 import { buildWorkoutCard, buildWorkoutSummary } from './workout-summary';
+import { challengeState } from './challenge';
 import { todayIso, workoutDate } from './dates';
 import { fmtMinutes } from './workout-time';
 
@@ -28,6 +29,9 @@ export function WorkoutSummaryDialog({
 
   const s = buildWorkoutSummary(plan, logs, planDay, log);
   const date = workoutDate(log) ?? todayIso();
+  // A havi kihívás állása csak akkor látszik, ha ez az edzés az adott hónapra esik
+  const ch = challengeState(plan, logs);
+  const challenge = ch && date.startsWith(ch.month) ? ch : null;
   const allSets = s.setsTotal > 0 && s.setsDone >= s.setsTotal;
   const hint = s.firstTime
     ? 'Ez volt az első alkalom: mostantól ehhez méred magad.'
@@ -120,6 +124,16 @@ export function WorkoutSummaryDialog({
             ]
               .filter(Boolean)
               .join(' · ')}
+          </p>
+        )}
+
+        {challenge && (
+          <p className="mt-2 text-sm text-app-muted">
+            {challenge.title}:{' '}
+            <b className="text-app-navy">
+              {challenge.done} / {challenge.goal} edzés
+            </b>
+            {challenge.reached ? ' · teljesítve!' : ''}
           </p>
         )}
 

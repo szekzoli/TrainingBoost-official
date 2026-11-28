@@ -296,6 +296,7 @@ function SetRow({
   };
 
   const toggle = async () => {
+    autoFill.current = null;
     if (saving) return;
     if (done) {
       if (nextDone) {
@@ -311,15 +312,40 @@ function SetRow({
     await check();
   };
 
+  // Az időre menő sor fókuszra kitöltött értéke, amíg a felhasználó nem nyúlt hozzá (lásd az onBlur-t)
+  const autoFill = useRef<string | null>(null);
+  const workKey = `${cfg.dayExerciseId}:${setNumber}`;
+
+  /** Az időmérés vége: az idő bekerül a sorba, és mentődik (a súly és a pulzus a sor aktuális értéke). */
+  const timedDone = (sec: number, parts?: { label: string; seconds: number }[]) => {
+    const w = parseWeight(weight, cfg.bodyweight);
+    const h = cfg.showHr ? parseHr(hr) : null;
+    setReps(String(sec));
+    // Ha a szakaszok (oldalak / körök) ideje eltér, a megjegyzésbe kerül, pl. „bal 30, jobb 22 mp”
+    let n = noteRef.current.trim();
+    if (parts && parts.some((p) => p.seconds !== parts[0].seconds)) {
+      const auto = `${parts.map((p) => `${p.label.replace(/ oldal$/i, '').toLowerCase()} ${p.seconds}`).join(', ')} mp`;
+      n = (n ? `${n}; ${auto}` : auto).slice(0, 300);
+      setNote(n);
+    }
+    void save(w === 'invalid' ? null : w, sec, { startRest: true, hr: h === 'invalid' ? null : h, note: n });
+  };
+  const timedDoneRef = useRef(timedDone);
+  timedDoneRef.current = timedDone;
+
+  // Ha futó időmérés közben az oldal újratöltődött, a sor visszaköti magát a számlálóhoz
+  useEffect(() => {
+    if (cfg.timed && !done) timer.attachWork(workKey, (sec, parts) => timedDoneRef.current(sec, parts));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workKey, done, !!cfg.timed]);
+
   /** Időre menő sorozat indítása: a számláló végén magától mentődik. */
   const startTimed = () => {
     if (!cfg.timed || saving || outOfOrder()) return;
-    const w = parseWeight(weight, cfg.bodyweight);
-    if (w === 'invalid') {
+    if (parseWeight(weight, cfg.bodyweight) === 'invalid') {
       invalidMsg();
       return;
     }
-    const h = cfg.showHr ? parseHr(hr) : null;
     setMissing({});
     timer.startWork({
       label: cfg.exerciseName,
@@ -327,17 +353,8 @@ function SetRow({
       switchLabel: cfg.timed.sided ? 'Oldalváltás' : 'Átállás',
       sided: cfg.timed.sided,
       href: cfg.href,
-      onDone: (sec, parts) => {
-        setReps(String(sec));
-        // Ha a szakaszok (oldalak / körök) ideje eltér, a megjegyzésbe kerül, pl. „bal 30, jobb 22 mp”
-        let n = noteRef.current.trim();
-        if (parts && parts.some((p) => p.seconds !== parts[0].seconds)) {
-          const auto = `${parts.map((p) => `${p.label.replace(/ oldal$/i, '').toLowerCase()} ${p.seconds}`).join(', ')} mp`;
-          n = (n ? `${n}; ${auto}` : auto).slice(0, 300);
-          setNote(n);
-        }
-        void save(w, sec, { startRest: true, hr: h === 'invalid' ? null : h, note: n });
-      },
+      key: workKey,
+      onDone: (sec, parts) => timedDoneRef.current(sec, parts),
     });
   };
 
@@ -439,13 +456,30 @@ function SetRow({
           onFocus={(e) => {
             // Időre menő sorozat ▶ nélkül: a tervezett idő bekerül (kijelölve, felülírható), és a gomb ✓ lesz
             if (cfg.timed && !done && reps === '' && repsPh) {
+              autoFill.current = repsPh;
               setReps(repsPh);
               const el = e.currentTarget;
               window.setTimeout(() => el.select(), 0);
             }
           }}
-          onChange={valueChanged(setReps)}
-          onBlur={() => void commitEdit()}
+          onChange={(e) => {
+            autoFill.current = null;
+            valueChanged(setReps)(e);
+          }}
+          onBlur={() => {
+            void commitEdit();
+            // Ha csak belekoppintott, de se nem írt, se nem pipált: a kitöltés visszavonódik, és
+            // visszajön a ▶ gomb. Késleltetve, hogy a ✓ megnyomása (ami szintén elveszi a fókuszt) előbb lefusson.
+            if (autoFill.current !== null) {
+              window.setTimeout(() => {
+                // Ha a soron belül másik mezőbe lépett (pl. a súlyhoz), a kitöltött idő marad
+                const active = document.activeElement;
+                if (autoFill.current === null || (active instanceof HTMLInputElement && rowRef.current?.contains(active))) return;
+                autoFill.current = null;
+                setReps((cur) => (cur === repsPh ? '' : cur));
+              }, 300);
+            }
+          }}
           className={inputClass(!!missing.r)}
         />
         {cfg.showHr && (
@@ -474,6 +508,10 @@ function SetRow({
         ) : (
           <button
             type="button"
+            // A lenyomás pillanatában (még a mező fókuszvesztése előtt) jelezzük, hogy a kitöltött érték kell
+            onPointerDown={() => {
+              autoFill.current = null;
+            }}
             onClick={() => void toggle()}
             disabled={saving}
             aria-pressed={done}

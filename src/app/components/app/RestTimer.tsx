@@ -36,6 +36,11 @@ export type WorkOptions = {
    * másodpercben; több szakasznál a szakaszonkénti eredmény is.
    */
   onDone: (seconds: number, parts?: PhaseResult[]) => void;
+  /**
+   * A sorozat azonosítója (gyakorlat + sorozatszám). Ha a telefon futó időmérés közben újratölti az
+   * oldalt, a számláló folytatódik, és a sor ezzel a kulccsal veszi vissza az eredményt (attachWork).
+   */
+  key?: string;
 };
 
 type RestTimerApi = {
@@ -44,11 +49,16 @@ type RestTimerApi = {
   /** Időre menő sorozat indítása (gombnyomásra hívandó, hogy a hang elinduljon). */
   startWork: (opts: WorkOptions) => void;
   stop: () => void;
+  /**
+   * Újratöltés után: a sor visszaköti magát a még futó (vagy közben lejárt) időméréséhez.
+   * Csak akkor köt, ha az időmérésnek nincs gazdája; a közben lejárt eredményt azonnal átadja.
+   */
+  attachWork: (key: string, onDone: WorkOptions['onDone']) => void;
   /** Fut-e éppen bármilyen számláló (a sáv látszik). */
   active: boolean;
 };
 
-const RestTimerContext = createContext<RestTimerApi>({ start: () => {}, startWork: () => {}, stop: () => {}, active: false });
+const RestTimerContext = createContext<RestTimerApi>({ start: () => {}, startWork: () => {}, stop: () => {}, attachWork: () => {}, active: false });
 
 export const useRestTimer = () => useContext(RestTimerContext);
 
@@ -72,8 +82,32 @@ type Run =
       sided: boolean;
       /** Előbb lezárt szakaszok: szegmens-index → kitartott másodperc. */
       cuts: Record<number, number>;
+      key?: string;
     }
-  | { kind: 'stopwatch'; startAt: number; pausedAt?: number; label: string; href?: string };
+  | { kind: 'stopwatch'; startAt: number; pausedAt?: number; label: string; href?: string; key?: string };
+
+/** Ennél régebben indított időmérést újratöltés után már nem folytatunk. */
+const MAX_WORK_AGE_MS = 30 * 60 * 1000;
+
+/** A fülhöz mentett számláló visszaolvasása (régi formátum: csak pihenő, „kind” nélkül). */
+function readSavedRun(): Run | null {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(STORE_KEY) ?? 'null') as (Partial<Run> & Record<string, unknown>) | null;
+    if (!v || typeof v !== 'object') return null;
+    const t = Date.now();
+    if (v.kind === undefined || v.kind === 'rest') {
+      return typeof v.endAt === 'number' && v.endAt > t && typeof v.total === 'number' && typeof v.label === 'string'
+        ? { kind: 'rest', endAt: v.endAt, total: v.total, label: v.label, href: typeof v.href === 'string' ? v.href : undefined }
+        : null;
+    }
+    if (typeof v.startAt !== 'number' || typeof v.label !== 'string' || t - v.startAt > MAX_WORK_AGE_MS || v.startAt > t) return null;
+    if (v.kind === 'work' && Array.isArray(v.segments) && v.segments.length > 0) return v as Run;
+    if (v.kind === 'stopwatch') return v as Run;
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 /** Szüneteltetésnél a számláló ideje a szünet pillanatában áll. */
 const clockOf = (run: Run, now: number) => (run.kind !== 'rest' && run.pausedAt !== undefined ? run.pausedAt : now);
@@ -142,16 +176,7 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   // A futó pihenő a böngészőfülhöz mentve (sessionStorage): ha a telefon zárolása közben a böngésző
   // újratölti az oldalt, a számláló a hátralévő idővel folytatódik.
-  const saved = useMemo<Run | null>(() => {
-    try {
-      const v = JSON.parse(sessionStorage.getItem(STORE_KEY) ?? 'null') as
-        | { endAt: number; total: number; label: string; href?: string }
-        | null;
-      return v && typeof v.endAt === 'number' && v.endAt > Date.now() ? { kind: 'rest', ...v } : null;
-    } catch {
-      return null;
-    }
-  }, []);
+  const saved = useMemo<Run | null>(readSavedRun, []);
   const [run, setRun] = useState<Run | null>(saved);
   const [now, setNow] = useState(() => Date.now());
   const [finished, setFinished] = useState(false);
@@ -159,6 +184,9 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
   const onDoneRef = useRef<WorkOptions['onDone'] | null>(null);
   // Melyik másodpercnél csippantunk már (hogy egy másodpercben csak egyszer szóljon)
   const lastBeep = useRef<string>('');
+  // A futó munka kulcsa, és az az eredmény, amelyet (újratöltés után) még nem vett át a sora
+  const runKeyRef = useRef<string | undefined>(saved && saved.kind !== 'rest' ? saved.key : undefined);
+  const pendingRef = useRef<{ key: string; seconds: number; parts?: PhaseResult[] } | null>(null);
 
   const clearHide = () => {
     if (hideTimer.current) window.clearTimeout(hideTimer.current);
@@ -169,6 +197,8 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
     setRun(null);
     setFinished(false);
     onDoneRef.current = null;
+    runKeyRef.current = undefined;
+    pendingRef.current = null;
     clearHide();
   }, []);
 
@@ -178,6 +208,7 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
       unlockAudio();
       clearHide();
       onDoneRef.current = null;
+      runKeyRef.current = undefined;
       lastBeep.current = '';
       setFinished(false);
       setNow(Date.now());
@@ -191,12 +222,14 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
     clearHide();
     lastBeep.current = '';
     onDoneRef.current = opts.onDone;
+    runKeyRef.current = opts.key;
+    pendingRef.current = null;
     setFinished(false);
     const t = Date.now();
     setNow(t);
     if (opts.phases.length === 0) {
       beep(true);
-      setRun({ kind: 'stopwatch', startAt: t, label: opts.label, href: opts.href });
+      setRun({ kind: 'stopwatch', startAt: t, label: opts.label, href: opts.href, key: opts.key });
     } else {
       setRun({
         kind: 'work',
@@ -206,6 +239,7 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
         href: opts.href,
         sided: !!opts.sided,
         cuts: {},
+        key: opts.key,
       });
     }
   }, []);
@@ -214,13 +248,28 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
   const finishWork = useCallback(
     (seconds: number, parts?: PhaseResult[]) => {
       const cb = onDoneRef.current;
+      const key = runKeyRef.current;
       onDoneRef.current = null;
+      runKeyRef.current = undefined;
       setRun(null);
       setFinished(false);
-      if (cb && seconds > 0) cb(seconds, parts && parts.length > 1 ? parts : undefined);
+      const p = parts && parts.length > 1 ? parts : undefined;
+      if (cb && seconds > 0) cb(seconds, p);
+      // Újratöltés után a sor még nem kötötte vissza magát: az eredmény megvárja
+      else if (!cb && key && seconds > 0) pendingRef.current = { key, seconds, parts: p };
     },
     [],
   );
+
+  const attachWork = useCallback((key: string, onDone: WorkOptions['onDone']) => {
+    const pending = pendingRef.current;
+    if (pending && pending.key === key) {
+      pendingRef.current = null;
+      onDone(pending.seconds, pending.parts);
+      return;
+    }
+    if (runKeyRef.current === key && !onDoneRef.current) onDoneRef.current = onDone;
+  }, []);
 
   /** Munka lezárása a szakaszok eredményével: a mentett érték a leggyengébb szakasz. */
   const finishPhases = useCallback(
@@ -314,11 +363,11 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
     setNow(t);
   };
 
-  // Pihenő mentése a fülhöz (újratöltés után is folytatódjon); munka-számlálót nem mentünk
+  // A futó számláló mentése a fülhöz: ha a telefon (pl. zárolás közben) újratölti az oldalt, a pihenő
+  // és az időmérés is ott folytatódik, ahol tartott.
   useEffect(() => {
     try {
-      if (run?.kind === 'rest' && !finished)
-        sessionStorage.setItem(STORE_KEY, JSON.stringify({ endAt: run.endAt, total: run.total, label: run.label, href: run.href }));
+      if (run && !finished && (run.kind === 'rest' || run.key)) sessionStorage.setItem(STORE_KEY, JSON.stringify(run));
       else sessionStorage.removeItem(STORE_KEY);
     } catch {
       /* privát mód: nincs mentés */
@@ -337,7 +386,7 @@ export function RestTimerProvider({ children }: { children: React.ReactNode }) {
     return () => keepAwake(false);
   }, [active, finished]);
 
-  const api = useMemo(() => ({ start, startWork, stop, active }), [start, startWork, stop, active]);
+  const api = useMemo(() => ({ start, startWork, stop, attachWork, active }), [start, startWork, stop, attachWork, active]);
 
   const adjust = (d: number) =>
     setRun((r) => (r && r.kind === 'rest' ? { ...r, endAt: Math.max(Date.now() + 1000, r.endAt + d * 1000) } : r));

@@ -144,7 +144,11 @@ export default function AppHelp() {
 
         <Topic title="Pihenő">
           <Ul>
-            <li>A ✓ után alul elindul a pihenő-számláló. Az utolsó 5 másodpercben csippan, a végén hosszabban.</li>
+            <li>
+              A ✓ után alul elindul a pihenő-számláló. Az utolsó 5 másodpercben csippan, a végén hosszabban. A hang
+              akkor szól, ha az app van elöl és a kijelző be van kapcsolva: lezárt telefonon vagy másik appban a
+              számláló tovább megy, de nem csippan. Amíg számláló fut, az app ébren tartja a kijelzőt.
+            </li>
             <li>A <b>−15 / +15</b> gombbal rövidítheted vagy nyújthatod, az <b>X</b>-szel bezárod.</li>
             <li>Szuperszett vagy kör közepén nincs pihenő, rögtön jön a következő gyakorlat.</li>
             <li>Ha a tervben nincs megadva pihenő, a Beállításokban megadott alap pihenővel számol (ott ki is kapcsolható).</li>
@@ -215,6 +219,19 @@ export default function AppHelp() {
             </li>
             <li><b>Mérföldkövek:</b> az elért és a következő célok. A Beállításokban kikapcsolhatók.</li>
             <li><b>Testsúly:</b> heti egy mérés, grafikonnal.</li>
+          </Ul>
+        </Topic>
+
+        <Topic title="Összefoglaló és havi kihívás">
+          <Ul>
+            <li>
+              Az edzés lezárása után összefoglalót kapsz: edzésidő, kész sorozatok, új rekordok, és hogy miben
+              voltál jobb, mint legutóbb. A lezárt edzésnél az <b>Összefoglaló</b> gombbal később is megnyithatod.
+            </li>
+            <li>
+              Ha az adott hónapra van kihívás, a kezdőlapon látod, hol tartasz (pl. 5 / 12 edzés). A hónapban
+              lezárt edzéseid számítanak, az ismételt alkalmak is. Ha megvan, meg is oszthatod.
+            </li>
           </Ul>
         </Topic>
 
