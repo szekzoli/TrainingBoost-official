@@ -37,7 +37,7 @@ function useAppHead() {
 
 function Message({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border border-app-navy/15 p-6 text-center">
+    <div className="rounded-[14px] border border-app-line p-6 text-center">
       <h1 className="text-xl font-bold text-app-navy">{title}</h1>
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-app-navy/80">{children}</div>
     </div>
@@ -61,7 +61,7 @@ function Gate({ bare = false }: { bare?: boolean }) {
         <Message title="Ez a link nem érvényes">
           <p>Lehet, hogy elgépelődött, vagy a hozzáférést visszavonták.</p>
           <p>
-            Ellenőrizd az e-mailben kapott linket, vagy{' '}
+            Ellenőrizd a Zolitól kapott linket, vagy{' '}
             <Link to="/contact" className="font-semibold text-app-teal underline">
               írj Zolinak
             </Link>
@@ -114,7 +114,7 @@ function Gate({ bare = false }: { bare?: boolean }) {
     default:
       body = (
         <Message title="Nyisd meg a linkedet">
-          <p>Az edzéstervedhez az e-mailben kapott személyes linkkel férhetsz hozzá.</p>
+          <p>Az edzéstervedhez a Zolitól kapott személyes linkkel férhetsz hozzá.</p>
         </Message>
       );
   }

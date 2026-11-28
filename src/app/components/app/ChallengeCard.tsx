@@ -11,7 +11,7 @@ export function ChallengeCard({ plan, logs }: { plan: PlanData; logs: WorkoutLog
 
   return (
     <section
-      className={`border p-4 ${c.reached ? 'border-app-teal bg-app-mint' : 'border-app-navy/15'}`}
+      className={`rounded-[14px] border p-4 ${c.reached ? 'border-app-teal bg-app-mint' : 'border-app-line'}`}
       aria-label={c.title}
     >
       <div className="flex items-baseline justify-between gap-3 text-sm">

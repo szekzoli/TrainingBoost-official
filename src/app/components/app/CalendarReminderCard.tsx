@@ -59,7 +59,7 @@ export function CalendarReminderCard() {
   };
 
   return (
-    <section className="space-y-3 border border-app-navy/15 p-4">
+    <section className="space-y-3 rounded-[14px] border border-app-line p-4">
       <div className="flex items-start gap-3">
         <CalendarPlus className="mt-0.5 size-5 shrink-0 text-app-teal" />
         <div>

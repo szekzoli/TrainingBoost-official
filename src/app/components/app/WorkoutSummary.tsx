@@ -1,5 +1,6 @@
 // Edzés utáni összefoglaló: lezáráskor felugrik, később a nap oldaláról újra megnyitható.
 import { useEffect, type ReactNode } from 'react';
+import { toast } from 'sonner';
 import { Clock, Flame, ListChecks, Trophy, TrendingUp, X } from 'lucide-react';
 import type { PlanData, PlanDay, WorkoutLog } from '../../../lib/app-api';
 import { ShareButton } from './ShareButton';
@@ -21,6 +22,11 @@ export function WorkoutSummaryDialog({
   log: WorkoutLog;
   onClose: () => void;
 }) {
+  // A sorozatok közben felugrott értesítések (rekord stb.) ne takarják az összefoglalót
+  useEffect(() => {
+    toast.dismiss();
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -67,8 +73,8 @@ export function WorkoutSummaryDialog({
           </button>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <Stat icon={<Clock className="size-4" />} label="edzésidő" value={s.minutes ? fmtMinutes(s.minutes) : '–'} />
+        <div className={`mt-4 grid gap-2 ${s.minutes ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          {s.minutes ? <Stat icon={<Clock className="size-4" />} label="edzésidő" value={fmtMinutes(s.minutes)} /> : null}
           <Stat
             icon={<ListChecks className="size-4" />}
             label={allSets ? 'minden sorozat kész' : 'sorozat'}

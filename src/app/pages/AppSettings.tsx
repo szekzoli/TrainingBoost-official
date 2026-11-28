@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { OPERATOR } from '../../lib/site-info';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   AlertDialog,
@@ -71,7 +72,7 @@ export default function AppSettings() {
 
       <Link
         to="/app/sugo"
-        className="flex min-h-14 items-center justify-between gap-3 border border-app-navy/15 px-4 py-3 font-semibold"
+        className="flex min-h-14 items-center justify-between gap-3 rounded-[14px] border border-app-line px-4 py-3 font-semibold"
       >
         <span>
           Hogyan használd
@@ -80,7 +81,7 @@ export default function AppSettings() {
         <ChevronRight className="size-5 shrink-0 text-app-navy/50" />
       </Link>
 
-      <section className="space-y-3 border border-app-navy/15 p-4">
+      <section className="space-y-3 rounded-[14px] border border-app-line p-4">
         <h2 className="font-semibold">Megjelenés</h2>
         <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Téma">
           {THEMES.map((t) => (
@@ -100,7 +101,7 @@ export default function AppSettings() {
         </div>
       </section>
 
-      <section className="space-y-2 border border-app-navy/15 p-4">
+      <section className="space-y-2 rounded-[14px] border border-app-line p-4">
         <label className="flex items-center justify-between gap-4">
           <span>
             <span className="block font-semibold">Pihenőidő-számláló</span>
@@ -145,7 +146,7 @@ export default function AppSettings() {
         )}
       </section>
 
-      <section className="border border-app-navy/15 p-4">
+      <section className="rounded-[14px] border border-app-line p-4">
         <label className="flex items-center justify-between gap-4">
           <span>
             <span className="block font-semibold">Mérföldkövek</span>
@@ -162,7 +163,7 @@ export default function AppSettings() {
         </label>
       </section>
 
-      <section className="space-y-3 border border-app-navy/15 p-4">
+      <section className="space-y-3 rounded-[14px] border border-app-line p-4">
         <div>
           <h2 className="font-semibold">Pulzus rögzítése</h2>
           <p className="text-sm text-app-navy/70">
@@ -189,7 +190,7 @@ export default function AppSettings() {
 
       <CalendarReminderCard />
 
-      <section className="space-y-3 border border-app-navy/15 p-4">
+      <section className="space-y-3 rounded-[14px] border border-app-line p-4">
         <h2 className="font-semibold">Telepítés a telefonra</h2>
         <p className="text-sm leading-relaxed text-app-navy/80">
           Így a kezdőképernyőről, saját ikonnal, egy koppintással nyílik meg az edzésnaplód. Ha egyszer már megnyitottad,
@@ -233,7 +234,7 @@ export default function AppSettings() {
       </section>
 
       {link && (
-        <section className="space-y-3 border border-app-navy/15 p-4">
+        <section className="space-y-3 rounded-[14px] border border-app-line p-4">
           <h2 className="font-semibold">A saját linked</h2>
           <p className="text-sm leading-relaxed text-app-navy/80">
             Ezzel a linkkel nyithatod meg az edzésnaplódat másik telefonon vagy gépen. Ne oszd meg mással: aki ismeri, az
@@ -256,15 +257,21 @@ export default function AppSettings() {
         </section>
       )}
 
-      <section className="space-y-2 border border-app-navy/15 p-4">
+      <section className="space-y-2 rounded-[14px] border border-app-line p-4">
         <h2 className="font-semibold">Adatkezelés</h2>
         <p className="text-sm leading-relaxed text-app-navy/80">
-          Az edzésnaplódat (súlyok, ismétlések, jegyzetek) kizárólag a te edzéseid követésére tároljuk,
-          az Európai Unión belül. A hozzájárulásodat bármikor visszavonhatod az adataid törlésével.
+          Az edzésnaplódat (súlyok, ismétlések, jegyzetek, testsúly) kizárólag a te edzéseid követésére
+          tárolom, az Európai Unión belül. A hozzájárulásodat bármikor visszavonhatod az adataid törlésével.
+        </p>
+        <p className="text-sm">
+          <a href="/adatkezeles#edzesnaplo" target="_blank" rel="noopener" className="font-semibold text-app-ink underline underline-offset-2">
+            Adatkezelési tájékoztató
+          </a>
+          <span className="text-app-navy/70"> · Adatkezelő: {OPERATOR.name}</span>
         </p>
       </section>
 
-      <section className="space-y-3 border border-app-navy/15 p-4">
+      <section className="space-y-3 rounded-[14px] border border-app-line p-4">
         <h2 className="font-semibold">Adataim törlése</h2>
         <p className="text-sm leading-relaxed text-app-navy/80">
           Végleg törli az összes naplóadatodat és a hozzáférésedet is. Ez nem visszavonható.

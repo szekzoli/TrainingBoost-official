@@ -64,7 +64,7 @@ export default function AppHome() {
         )}
       </section>
 
-      <section className="border border-app-navy/15 p-4">
+      <section className="rounded-[14px] border border-app-line p-4">
         <div className="flex items-baseline justify-between text-sm">
           <span className="font-semibold">
             Haladás
@@ -100,18 +100,18 @@ export default function AppHome() {
 
       <ChallengeCard plan={plan} logs={logs} />
 
-      <Link to="/app/program" className="flex min-h-14 items-center gap-3 border border-app-navy/15 px-4 active:bg-app-navy/5">
+      <Link to="/app/program" className="flex min-h-14 items-center gap-3 rounded-[14px] border border-app-line px-4 active:bg-app-navy/5">
         <ClipboardList className="size-5 text-app-teal" />
         <span className="flex-1 font-semibold">A program áttekintése</span>
         <ChevronRight className="size-4 text-app-navy/50" />
       </Link>
 
       <section className="-mt-4 grid grid-cols-2 gap-2">
-        <Link to="/app/naptar" className="flex min-h-14 items-center gap-3 border border-app-navy/15 px-4 active:bg-app-navy/5">
+        <Link to="/app/naptar" className="flex min-h-14 items-center gap-3 rounded-[14px] border border-app-line px-4 active:bg-app-navy/5">
           <CalendarDays className="size-5 text-app-teal" />
           <span className="font-semibold">Naptár</span>
         </Link>
-        <Link to="/app/haladas" className="flex min-h-14 items-center gap-3 border border-app-navy/15 px-4 active:bg-app-navy/5">
+        <Link to="/app/haladas" className="flex min-h-14 items-center gap-3 rounded-[14px] border border-app-line px-4 active:bg-app-navy/5">
           <TrendingUp className="size-5 text-app-teal" />
           <span className="font-semibold">Haladás</span>
         </Link>
@@ -128,8 +128,8 @@ export default function AppHome() {
               <li key={week}>
                 <Link
                   to={`/app/w/${week}`}
-                  className={`flex min-h-14 items-center justify-between border px-4 py-3 active:bg-app-navy/5 ${
-                    week === currentWeek && !complete ? 'border-app-teal' : 'border-app-navy/15'
+                  className={`flex min-h-14 items-center justify-between rounded-[14px] border px-4 py-3 active:bg-app-navy/5 ${
+                    week === currentWeek && !complete ? 'border-app-teal' : 'border-app-line'
                   }`}
                 >
                   <span className="font-semibold">

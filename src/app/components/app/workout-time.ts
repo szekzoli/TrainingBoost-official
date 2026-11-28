@@ -1,10 +1,10 @@
 // Edzésidő: a kezdés (started_at) és a lezárás (completed_at) különbsége.
 // Csak akkor számít, ha valódi edzés közbeni rögzítés volt: ugyanazon a napon kezdte, mint amire az edzés
-// dátuma szól, és az időtartam életszerű (10 perc – 5 óra). Különben „utólag rögzítve”: csak a dátum számít.
+// dátuma szól, és az időtartam életszerű (5 perc – 5 óra; a rövid core edzés is számít). Különben „utólag rögzítve”: csak a dátum számít.
 import type { WorkoutLog } from '../../../lib/app-api';
 import { isoDay } from './dates';
 
-export const MIN_MINUTES = 10;
+export const MIN_MINUTES = 5;
 export const MAX_MINUTES = 300;
 /** Ennyi óra után a lezáráskor rákérdezünk, mikor fejezte be (valószínűleg elfelejtette lezárni). */
 export const ASK_AFTER_HOURS = 3;

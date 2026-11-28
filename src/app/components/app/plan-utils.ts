@@ -211,12 +211,18 @@ export function previousSets(
   const exerciseOf = new Map<string, string>();
   for (const d of plan.days) for (const e of d.exercises) exerciseOf.set(e.id, e.exercise.id);
 
+  // Lezárt edzést visszanézve csak az előtte rögzített sorozatok számítanak „előzőnek”
+  const firstOwn = skip?.completed_at
+    ? skip.sets.reduce((m, s) => (s.logged_at < m ? s.logged_at : m), skip.completed_at)
+    : null;
+
   const result = new Map<number, SetLog>();
   for (const log of logs) {
     if (log === skip) continue;
     for (const s of log.sets) {
       if (exerciseOf.get(s.day_exercise_id) !== exerciseId) continue;
       if (s.weight_kg === null && s.reps === null) continue;
+      if (firstOwn && s.logged_at >= firstOwn) continue;
       const cur = result.get(s.set_number);
       if (!cur || s.logged_at > cur.logged_at) result.set(s.set_number, s);
     }

@@ -36,7 +36,7 @@ export default function AppProgram() {
         </p>
         {ov.refWeek !== null && totalWeeks > 1 && (
           <p className="mt-1 text-xs text-app-muted">
-            A(z) {ov.refWeek}. hét szerint{next ? ' (aktuális)' : ''}. Ha később egy gyakorlat változik, alatta jelezzük.
+            {/^(1|5)$|^5\d$|^1\d{3}$/.test(String(ov.refWeek)) ? 'Az' : 'A'} {ov.refWeek}. hét szerint{next ? ' (aktuális)' : ''}. Ha később egy gyakorlat változik, alatta jelezzük.
           </p>
         )}
       </div>

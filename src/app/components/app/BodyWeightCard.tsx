@@ -29,7 +29,7 @@ function WeightChart({ items }: { items: BodyWeight[] }) {
   const span = max + pad - lo;
   const W = 300;
   const H = 110;
-  const pts = items.map((_, i) => [8 + ((t[i] - t0) / tSpan) * (W - 16), 8 + (1 - (v[i] - lo) / span) * (H - 16)]);
+  const pts = items.map((_, i) => [34 + ((t[i] - t0) / tSpan) * (W - 42), 8 + (1 - (v[i] - lo) / span) * (H - 16)]);
   return (
     <figure className="mt-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-28 w-full text-app-teal" role="img" aria-label="Testsúly változása">

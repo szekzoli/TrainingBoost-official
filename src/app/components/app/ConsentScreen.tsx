@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { OPERATOR } from '../../../lib/site-info';
 import { toast } from 'sonner';
 import { useSession } from './session';
 
@@ -31,16 +32,17 @@ export default function ConsentScreen() {
           Adatkezelési hozzájárulás
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-app-navy/80">
-          Mielőtt rögzítenéd az első edzésadatodat, kérjük, olvasd el, mit és miért tárolunk.
+          Mielőtt rögzítenéd az első edzésadatodat, kérlek, olvasd el, mit és miért tárolok.
         </p>
 
         <ul className="mt-5 space-y-3 border-y border-app-navy/15 py-5 text-sm leading-relaxed text-app-navy/90">
           <li>
-            <strong>Mit tárolunk:</strong> az általad megadott súlyokat, ismétlésszámokat, az
-            elvégzett edzések tényét és a jegyzeteidet.
+            <strong>Mit tárolok:</strong> az általad megadott súlyokat, ismétlésszámokat, az edzések
+            idejét, a jegyzeteidet, és ha megadod, a pulzust és a testsúlyodat.
           </li>
           <li>
-            <strong>Miért:</strong> hogy lásd a haladásodat és az előző alkalom értékeit.
+            <strong>Miért:</strong> hogy lásd a haladásodat és az előző alkalom értékeit, és hogy az
+            edzésterved ezek alapján frissülhessen.
           </li>
           <li>
             <strong>Hol:</strong> az adatok az Európai Unión belül (Frankfurt) tárolódnak, a
@@ -51,6 +53,14 @@ export default function ConsentScreen() {
             törölheted a Beállítások → „Adataim törlése” menüben.
           </li>
         </ul>
+
+        <p className="mt-4 text-xs leading-relaxed text-app-navy/70">
+          Adatkezelő: {OPERATOR.name} ({OPERATOR.email}). Részletek:{' '}
+          <a href="/adatkezeles#edzesnaplo" target="_blank" rel="noopener" className="font-semibold underline underline-offset-2">
+            adatkezelési tájékoztató
+          </a>
+          .
+        </p>
 
         <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm text-app-navy">
           <input

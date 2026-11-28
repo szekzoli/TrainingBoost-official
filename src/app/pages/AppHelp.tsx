@@ -1,6 +1,7 @@
 // „Hogyan használd”: az edzésnapló használata témánként, lenyitható részekben. Bármikor elérhető
 // (fejléc ? ikon, Beállítások). A kis minták az app saját elemeinek egyszerűsített másai.
 import { Link } from 'react-router-dom';
+import { OPERATOR } from '../../lib/site-info';
 import { Check, ChevronDown, ChevronLeft, Pause, Play, Share2, Square, Timer, X } from 'lucide-react';
 
 function Topic({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) {
@@ -189,7 +190,7 @@ export default function AppHelp() {
               rég indítottad, megkérdezi, mikor fejezted be.
             </li>
             <li>
-              Az edzésidő 10 perc és 5 óra között számít. Ha utólag rögzítesz (más napra állított dátummal), csak a dátum számít.
+              Az edzésidő 5 perc és 5 óra között számít. Ha utólag rögzítesz (más napra állított dátummal), csak a dátum számít.
             </li>
             <li>
               <b>Újra elvégzem:</b> egy kész nap alján. A nap üres lappal indul, az eddigi edzés megmarad, és az{' '}
@@ -267,7 +268,15 @@ export default function AppHelp() {
       </div>
 
       <p className="text-sm text-app-muted">
-        Kérdésed van? Írj a jegyzetbe vagy a sorozat megjegyzésébe, az edződ látja. Sürgős dologban keresd közvetlenül.
+        Kérdésed van? Írj az edzés jegyzetébe vagy a sorozat megjegyzésébe, Zoli látja. Sürgős dologban keresd
+        közvetlenül:{' '}
+        <a href={OPERATOR.phoneHref} className="font-semibold text-app-ink underline underline-offset-2">
+          {OPERATOR.phone}
+        </a>{' '}
+        ·{' '}
+        <a href={`mailto:${OPERATOR.email}`} className="font-semibold text-app-ink underline underline-offset-2">
+          {OPERATOR.email}
+        </a>
       </p>
     </div>
   );

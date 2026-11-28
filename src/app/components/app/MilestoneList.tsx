@@ -25,9 +25,11 @@ export function useMilestoneToasts() {
     }
     const fresh = done.filter((m) => !seen.has(m.id));
     if (fresh.length === 0) return;
-    for (const m of fresh.slice(-2)) {
-      toast.success(`Mérföldkő: ${m.title}`, { description: m.detail, duration: 6000 });
-    }
+    // Kis késleltetéssel, hogy az edzés lezárásakor az összefoglaló megjelenése után érkezzen
+    const show = fresh.slice(-2);
+    window.setTimeout(() => {
+      for (const m of show) toast.success(`Mérföldkő: ${m.title}`, { description: m.detail, duration: 6000 });
+    }, 700);
     for (const m of fresh) seen.add(m.id);
     saveSeen(code, seen);
   }, [status, code, plan, logs, weights, enabled]);
