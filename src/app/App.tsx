@@ -11,6 +11,12 @@ import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import NotFound from './pages/NotFound';
 
+// A tartalmi aloldalak külön csomagban töltődnek, hogy a főoldal gyors maradjon.
+const HetiBoost = lazy(() => import('./pages/HetiBoost'));
+const CoreBoost = lazy(() => import('./pages/CoreBoost'));
+const MaiMeglepetes = lazy(() => import('./pages/MaiMeglepetes'));
+const OtthoniEdzesek = lazy(() => import('./pages/OtthoniEdzesek'));
+
 // Az edzésnapló (/app) külön csomagba kerül, hogy a nyilvános oldalt ne nehezítse.
 const AppShell = lazy(() => import('./components/app/AppShell'));
 const AppHome = lazy(() => import('./pages/AppHome'));
@@ -27,6 +33,11 @@ const AppSummary = lazy(() => import('./pages/AppSummary'));
 // Morning Boost tagok saját bérlete (a tracker adataiból)
 const PassPage = lazy(() => import('./pages/PassPage'));
 
+// Amíg egy aloldal csomagja töltődik: üres hely, hogy a lábléc ne ugorjon fel
+function PageFallback() {
+  return <div className="min-h-[60vh]" aria-hidden="true" />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -37,6 +48,10 @@ export default function App() {
         <Route path="/personal-training" element={<Layout><PersonalTraining /></Layout>} />
         {/* <Route path="/online-programs" element={<Layout><OnlinePrograms /></Layout>} /> */}
         <Route path="/outdoor-training" element={<Layout><OutdoorTraining /></Layout>} />
+        <Route path="/heti-boost" element={<Layout><Suspense fallback={<PageFallback />}><HetiBoost /></Suspense></Layout>} />
+        <Route path="/core-boost" element={<Layout><Suspense fallback={<PageFallback />}><CoreBoost /></Suspense></Layout>} />
+        <Route path="/mai-meglepetes" element={<Layout><Suspense fallback={<PageFallback />}><MaiMeglepetes /></Suspense></Layout>} />
+        <Route path="/otthoni-edzesek" element={<Layout><Suspense fallback={<PageFallback />}><OtthoniEdzesek /></Suspense></Layout>} />
         <Route path="/contact" element={<Layout><Contact /></Layout>} />
         <Route path="/adatkezeles" element={<Layout><Privacy /></Layout>} />
         <Route

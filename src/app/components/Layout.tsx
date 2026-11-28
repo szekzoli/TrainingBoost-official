@@ -4,11 +4,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 import { openConsentSettings } from '../../lib/consent';
 import { CookieBanner } from './CookieBanner';
+import { PAGE_META } from '../data/page-meta';
 
 const nav = [
   { to: "/", label: "Főoldal" },
   { to: "/morning-boost", label: "Morning Boost" },
   { to: "/personal-training", label: "Személyi edzés" },
+  { to: "/heti-boost", label: "Heti Boost" },
+  { to: "/core-boost", label: "Core Boost" },
   { to: "/outdoor-training", label: "Kültéri edzés" },
   { to: "/contact", label: "Kapcsolat" },
 ] as const;
@@ -17,20 +20,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
-  const isActive = (path: string) => location.pathname === path;
+  // A végén álló „/” nélkül (a tárhely az aloldalakat „/heti-boost/” alakban is kiszolgálhatja)
+  const pathname = location.pathname.length > 1 ? location.pathname.replace(/\/+$/, '') : location.pathname;
+  const isActive = (path: string) => pathname === path;
 
   useEffect(() => {
-    const titles: Record<string, string> = {
-      '/': 'Training Boost — Székely Zoli',
-      '/morning-boost': 'Morning Boost — Training Boost — Székely Zoli',
-      '/personal-training': 'Személyi edzés — Training Boost — Székely Zoli',
-      '/online-programs': 'Online programok — Training Boost — Székely Zoli',
-      '/outdoor-training': 'Kültéri edzés — Training Boost — Székely Zoli',
-      '/contact': 'Kapcsolat — Training Boost — Székely Zoli',
-      '/adatkezeles': 'Adatkezelési tájékoztató — Training Boost — Székely Zoli',
-    };
-    document.title = titles[location.pathname] || 'Az oldal nem található — Training Boost';
-  }, [location.pathname]);
+    const meta = PAGE_META[pathname];
+    document.title = meta?.title ?? 'Az oldal nem található — Training Boost';
+    // A leírást a keresők és a megosztások használják; az alapértéket az index.html adja.
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', meta?.description ?? PAGE_META['/'].description);
+  }, [pathname]);
 
   useEffect(() => {
     const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
@@ -45,11 +45,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     // overflow-x-clip: a díszítő háttérfoltok ne tegyék oldalra görgethetővé az oldalt (a sticky fejlécet nem zavarja)
     <div className="flex min-h-screen flex-col overflow-x-clip">
       <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Link to="/" className="font-display text-lg font-bold tracking-tight">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
+          <Link to="/" className="shrink-0 font-display text-lg font-bold tracking-tight">
             Training <span className="bg-gradient-accent bg-clip-text text-transparent">Boost</span> — Székely Zoli
           </Link>
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav className="hidden items-center gap-5 whitespace-nowrap xl:flex">
             {nav.map((n) => (
               <Link
                 key={n.to}
@@ -70,7 +70,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </Link>
           </nav>
           <button
-            className="md:hidden"
+            className="xl:hidden"
             aria-label="Menü"
             aria-expanded={open}
             aria-controls="mobil-menu"
@@ -81,7 +81,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <div
           className={cn(
-            "border-t border-border bg-background md:hidden",
+            "border-t border-border bg-background xl:hidden",
             open ? "block" : "hidden",
           )}
         >
@@ -128,6 +128,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li><Link to="/morning-boost" className="hover:text-foreground">Morning Boost</Link></li>
               <li><Link to="/personal-training" className="hover:text-foreground">Személyi edzés</Link></li>
+              <li><Link to="/heti-boost" className="hover:text-foreground">Heti Boost</Link></li>
+              <li><Link to="/core-boost" className="hover:text-foreground">Core Boost</Link></li>
+              <li><Link to="/mai-meglepetes" className="hover:text-foreground">Mai meglepetés</Link></li>
+              <li><Link to="/otthoni-edzesek" className="hover:text-foreground">Otthoni edzések</Link></li>
               <li><Link to="/contact" className="hover:text-foreground">Kapcsolat</Link></li>
             </ul>
           </div>

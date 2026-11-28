@@ -1,4 +1,4 @@
-  import { Sparkles, ArrowRight, Instagram, Dumbbell, Target, Activity, Footprints, ArrowUpRight } from 'lucide-react';
+  import { Sparkles, ArrowRight, Instagram, Dumbbell, Target, Activity, Footprints, ArrowUpRight, Flame, ShieldCheck, Shuffle, PlayCircle } from 'lucide-react';
   import { Link } from 'react-router-dom';
   import { Reveal } from '../components/Reveal';
   import { ServiceChooser } from '../components/ServiceChooser';
@@ -231,6 +231,40 @@
         </section>
 
         <ServiceChooser />
+
+        <section className="mx-auto max-w-6xl px-4 pt-20">
+          <Reveal>
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Ingyenes, bármikor</p>
+            <h2 className="mt-2 font-display text-3xl font-bold md:text-4xl">Edzenél még ma?</h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">
+              Nem kell hozzá jelentkezés: válassz egyet, és kezdd el.
+            </p>
+          </Reveal>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { to: '/heti-boost', icon: Flame, title: 'Heti Boost', desc: 'Minden vasárnap egy új, 10–15 perces edzés 3 gyakorlattal.' },
+              { to: '/core-boost', icon: ShieldCheck, title: 'Core Boost', desc: 'Otthoni törzserősítő program, ingyenes alaprutinnal.' },
+              { to: '/mai-meglepetes', icon: Shuffle, title: 'Mai meglepetés', desc: 'Válaszd ki, hol és mire edzel, és kapsz egy kész edzést.' },
+              { to: '/otthoni-edzesek', icon: PlayCircle, title: 'Otthoni edzések', desc: 'Végigcsinálható edzések videóval, kevés eszközzel.' },
+            ].map(({ to, icon: Icon, title, desc }, i) => (
+              <Reveal key={to} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+                <Link
+                  to={to}
+                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-elegant)]"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-accent text-accent-foreground">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 flex-1 text-sm text-muted-foreground">{desc}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                    Megnézem <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
         <section className="mx-auto max-w-6xl px-4 py-20">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">

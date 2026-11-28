@@ -1,0 +1,42 @@
+{
+  "/": {
+    "title": "Training Boost — Székely Zoli",
+    "description": "Székely Zoli személyi edző, Vác. Morning Boost reggeli csoportos funkcionális edzés, személyi edzés és edzésterv a Black Door Fitnessben."
+  },
+  "/morning-boost": {
+    "title": "Morning Boost — Training Boost — Székely Zoli",
+    "description": "Reggeli csoportos funkcionális edzés Vácon, a Black Door Fitnessben: erő, core, mobilitás és állóképesség 60 percben, kis létszámú csoportban."
+  },
+  "/personal-training": {
+    "title": "Személyi edzés — Training Boost — Székely Zoli",
+    "description": "Személyi edzés, páros edzés és személyre szabott edzésterv Vácon. Célhoz igazított, felépített edzés, saját edzésnapló appal."
+  },
+  "/heti-boost": {
+    "title": "Heti Boost — Training Boost — Székely Zoli",
+    "description": "Minden vasárnap egy új, rövid edzés: 3 egyszerű gyakorlat, 10–15 perc, normál és könnyített változatban. Csináld meg, és küldd el az eredményed!"
+  },
+  "/core-boost": {
+    "title": "Core Boost: otthoni core program — Training Boost — Székely Zoli",
+    "description": "Felépített otthoni törzserősítő program eszköz nélkül, alkalmanként 10–20 percben. Ingyenes Core alapok rutin három szinten, és 8 hetes program az appban."
+  },
+  "/mai-meglepetes": {
+    "title": "Mai meglepetés: edzés mára — Training Boost — Székely Zoli",
+    "description": "Nincs ötleted mára? Válaszd ki, hol edzel, mire és milyen szinten, és kapsz egy kész, kiegyensúlyozott edzést otthonra vagy a terembe."
+  },
+  "/otthoni-edzesek": {
+    "title": "Otthoni edzések videóval — Training Boost — Székely Zoli",
+    "description": "Rövid, végigcsinálható otthoni edzések videóval, kevés eszközzel vagy eszköz nélkül: core, teljes test, mobilitás."
+  },
+  "/outdoor-training": {
+    "title": "Kültéri edzés — Training Boost — Székely Zoli",
+    "description": "Kültéri csoportos edzés Vácon a Training Boosttal."
+  },
+  "/contact": {
+    "title": "Kapcsolat — Training Boost — Székely Zoli",
+    "description": "Írj Székely Zoli személyi edzőnek: edzés, edzésterv, Morning Boost, Core Boost. Emailben hamarosan visszajelzek."
+  },
+  "/adatkezeles": {
+    "title": "Adatkezelési tájékoztató — Training Boost — Székely Zoli",
+    "description": "A trainingboost.hu adatkezelési tájékoztatója és impresszuma."
+  }
+}
