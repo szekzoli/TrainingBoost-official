@@ -3,6 +3,7 @@ import { Reveal } from '../components/Reveal';
 import { ApplyForm } from '../components/ApplyForm';
 import { ForWhom } from '../components/ForWhom';
 import personalTrainingImage from '../../assets/img/szemelyi-oldal.webp';
+import appShowcase from '../../assets/img/app-bemutato.webp';
 
 const APPROACH = [
   {
@@ -292,21 +293,39 @@ export default function PersonalTraining() {
         </div>
 
         <Reveal delay={1}>
-          <div className="mt-6 grid gap-6 rounded-3xl border border-accent/30 bg-accent/5 p-6 md:grid-cols-[auto_1fr] md:items-center md:p-8">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-accent text-accent-foreground">
-              <Smartphone className="h-6 w-6" />
-            </div>
+          <div className="mt-6 grid items-center gap-8 overflow-hidden rounded-3xl border border-accent/30 bg-accent/5 p-6 md:grid-cols-2 md:p-10">
             <div>
-              <h3 className="font-display text-xl font-semibold">Saját követő oldal a tervedhez</h3>
-              <p className="mt-2 text-sm text-muted-foreground md:text-base">
-                Minden edzéstervhez saját, telefonon is kényelmesen használható oldalt kapsz. Látod rajta a heti
-                edzéseidet és a gyakorlatok videóit, és sorozatonként rögzítheted a súlyokat és az ismétléseket,
-                így pontosan látszik, hogyan fejlődsz, és a terv frissítésekor is erre építünk.
+              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent">
+                <Smartphone className="h-4 w-4" /> Saját edzésnapló app
               </p>
-              <p className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent">
-                <LineChart className="h-4 w-4" /> Követhető, mérhető fejlődés
+              <h3 className="mt-2 font-display text-2xl font-semibold md:text-3xl">A terved a telefonodon</h3>
+              <p className="mt-3 text-sm text-muted-foreground md:text-base">
+                Minden edzéstervhez személyes linket kapsz a Training Boost edzésnaplóhoz. Nem kell letölteni
+                semmit, és jelszó sem kell hozzá: megnyitod, és edzel.
               </p>
+              <ul className="mt-5 space-y-2.5 text-sm md:text-base">
+                {[
+                  'Napra lebontva látod a gyakorlatokat videóval, sorozattal, ismétléssel és pihenővel.',
+                  'Sorozatonként rögzíted a súlyt és az ismétlést, és látod, mit csináltál múltkor.',
+                  'Pihenő-számláló és időmérő a tartásokhoz, a terem pincéjében net nélkül is működik.',
+                  'Edzés után összefoglaló az új rekordjaiddal, a Haladás oldalon pedig a fejlődésed.',
+                  'A naplód alapján frissítem a tervet, így mindig a valós szintedhez igazodik.',
+                ].map((t) => (
+                  <li key={t} className="flex gap-2.5">
+                    <CircleCheck className="mt-1 h-4 w-4 shrink-0 text-accent" />
+                    <span className="text-muted-foreground">{t}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
+            <img
+              src={appShowcase}
+              alt="A Training Boost edzésnapló három képernyője: sorozatok rögzítése pihenő-számlálóval, edzés utáni összefoglaló új rekordokkal, és a Haladás oldal"
+              width={1218}
+              height={916}
+              loading="lazy"
+              className="mx-auto w-full max-w-xl"
+            />
           </div>
         </Reveal>
 
@@ -365,7 +384,7 @@ export default function PersonalTraining() {
           <Reveal className="text-center">
             <h2 className="font-display text-3xl font-bold md:text-4xl">Vedd fel velem a kapcsolatot</h2>
             <p className="mt-2 text-muted-foreground">
-              Írd meg, mire szeretnél fókuszálni, és emailben hamarosan jelentkezem.
+              Írd meg, mire szeretnél fókuszálni, és e-mailben hamarosan jelentkezem.
             </p>
           </Reveal>
 

@@ -68,7 +68,7 @@ const FAQ = [
   },
   {
     q: 'Előre kell jelentkezni?',
-    a: 'Igen, az első alkalom előtt jelentkezz az oldal alján lévő űrlapon. Utána emailben visszaigazolom a részleteket, és megkapod a belépéshez szükséges QR-kódot.',
+    a: 'Igen, az első alkalom előtt jelentkezz az oldal alján lévő űrlapon. Utána e-mailben visszaigazolom a részleteket, és megkapod a belépéshez szükséges QR-kódot.',
   },
   {
     q: 'Mi van, ha mégsem tudok jönni?',
@@ -250,8 +250,8 @@ export default function MorningBoost() {
         <ol className="mt-6 space-y-4">
           {[
             { num: '01', title: 'Bemelegítés', desc: 'Alapos keringésfokozó, core és farizom aktiváló és mobilizáló bemelegítés.', special: false },
-            { num: '02', title: 'Erőállóképességi köredzés', desc: 'Funkcionális alsótest, felsőtest, erőállóképességi és core erősítő gyakorlatok.', special: false },
-            { num: '03', title: 'Core / farizom blokk', desc: 'Bizonyos edzéseken külön fókuszált core és/vagy farizom erősítő blokk.', special: true },
+            { num: '02', title: 'Erő-állóképességi köredzés', desc: 'Funkcionális alsótest, felsőtest, erő-állóképességi és core-erősítő gyakorlatok.', special: false },
+            { num: '03', title: 'Core / farizom blokk', desc: 'Külön, fókuszált core- és/vagy farizomerősítő blokk a körök után.', special: true },
             { num: '04', title: 'Nyújtás', desc: 'Alapos levezető nyújtás a regenerációért és a mobilitásért.', special: false },
           ].map((step, idx) => (
             <Reveal
@@ -453,7 +453,7 @@ export default function MorningBoost() {
         <Reveal className="text-center">
           <h2 className="font-display text-3xl font-bold md:text-4xl">Jelentkezz</h2>
           <p className="mt-2 text-muted-foreground">
-            Heti időpontok: <strong>hétfő 06:30–07:30</strong>, <strong>szerda 06:30–07:30</strong>, <strong>szombat 07:00–08:00</strong>. Válassz egy alkalmat a naptárból, és emailben visszaigazolom a részleteket.
+            Heti időpontok: <strong>hétfő 06:30–07:30</strong>, <strong>szerda 06:30–07:30</strong>, <strong>szombat 07:00–08:00</strong>. Válassz egy alkalmat a naptárból, és e-mailben visszaigazolom a részleteket.
           </p>
         </Reveal>
 

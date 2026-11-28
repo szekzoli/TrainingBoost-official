@@ -109,8 +109,9 @@ export default function Privacy() {
       </p>
       <p>
         <strong className="text-foreground">Beágyazott tartalmak.</strong> Egyes oldalakon a Google Térkép és az
-        Instagram tartalma jelenik meg. Ezeket a szolgáltatók saját oldalukról töltik be, és saját adatkezelési
-        szabályaik szerint sütiket helyezhetnek el (
+        Instagram tartalma jelenik meg, az edzésvideók pedig a YouTube-ról töltődnek be (a videók csak akkor, ha
+        elindítod őket). Ezeket a szolgáltatók saját oldalukról töltik be, és saját adatkezelési szabályaik szerint
+        sütiket helyezhetnek el (
         <a href="https://policies.google.com/privacy?hl=hu" target="_blank" rel="noreferrer" className={link}>
           Google
         </a>
@@ -121,7 +122,7 @@ export default function Privacy() {
         ).
       </p>
 
-      <H2>4. Edzésterv-követő alkalmazás</H2>
+      <H2 id="edzesnaplo">4. Edzésterv-követő alkalmazás</H2>
       <p>
         Az ügyfeleimnek személyes linket adok az edzéstervük követéséhez. Az alkalmazás az első adatrögzítés előtt
         külön tájékoztatást ad és hozzájárulást kér.
@@ -129,7 +130,8 @@ export default function Privacy() {
       <dl className="mt-4">
         <Row label="Kezelt adatok">
           egy azonosító (név helyett monogram), az edzésterv, a rögzített súlyok és ismétlések, az edzések dátuma,
-          értékelése és jegyzetei
+          ideje, értékelése és jegyzetei, a sorozatokhoz írt megjegyzések (például ha valami fájt), valamint ha
+          megadod, a pulzus és a testsúly
         </Row>
         <Row label="Cél">az edzésterv és a haladás követése</Row>
         <Row label="Jogalap">a hozzájárulásod (GDPR 6. cikk (1) a) pont)</Row>

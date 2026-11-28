@@ -19,7 +19,7 @@
               <Reveal>
                 <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Csoportos edzés - Vác
+                  Csoportos edzés · Vác
                 </p>
               </Reveal>
 
@@ -32,7 +32,7 @@
 
               <Reveal delay={2}>
                 <p className="mt-3 max-w-lg text-base md:mt-5 md:text-lg text-muted-foreground">
-                  Csoportos és személyi edzésekkel, vagy egy neked szabott edzéstervvel, amit a telefonodon követsz, segítelek erőállóképességet, core erőt és mobilitást fejleszteni a hosszú távú egészségért.
+                  Csoportos és személyi edzésekkel, vagy egy neked szabott edzéstervvel, amit a telefonodon követsz, segítelek erő-állóképességet, core erőt és mobilitást fejleszteni a hosszú távú egészségért.
                 </p>
               </Reveal>
 

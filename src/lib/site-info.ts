@@ -15,4 +15,4 @@ export const OPERATOR = {
 } as const;
 
 /** Az adatkezelési tájékoztató hatálybalépésének napja (módosításkor frissítendő). */
-export const PRIVACY_UPDATED = '2026. november 21.';
+export const PRIVACY_UPDATED = '2026. november 29.';

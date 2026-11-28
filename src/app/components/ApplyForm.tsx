@@ -61,7 +61,7 @@ export function ApplyForm({
       slot: slotString,
     };
     if (showSlotPicker && !slotString) {
-      toast.error("Kérlek válassz egy alkalmat a naptárból.");
+      toast.error("Kérlek, válassz egy alkalmat a naptárból.");
       return;
     }
     const parsed = applySchema.safeParse(payload);
@@ -83,7 +83,7 @@ export function ApplyForm({
       form.reset();
       setDate(undefined);
     } catch {
-      toast.error("Sajnos most nem sikerült elküldeni. Próbáld újra.");
+      toast.error("Sajnos most nem sikerült elküldeni. Próbáld újra, vagy írj e-mailben: szekely.zoltan92@gmail.com", { duration: 10000 });
     } finally {
       setLoading(false);
     }
@@ -96,7 +96,7 @@ export function ApplyForm({
           {type === "morning-boost" ? "Köszönöm a jelentkezést!" : "Köszönöm a megkeresést!"}
         </h3>
         <p className="mt-2 text-sm text-muted-foreground">
-          Hamarosan emailben veszem fel veled a kapcsolatot.
+          Hamarosan e-mailben veszem fel veled a kapcsolatot.
         </p>
       </div>
     );
@@ -124,7 +124,7 @@ export function ApplyForm({
         </label>
       </div>
       <Field label="Név" name="name" required autoComplete="name" />
-      <Field label="Email" name="email" type="email" required autoComplete="email" />
+      <Field label="E-mail" name="email" type="email" required autoComplete="email" />
       {showPhone && <Field label="Telefon (opcionális)" name="phone" type="tel" autoComplete="tel" />}
 
       {showSlotPicker && (

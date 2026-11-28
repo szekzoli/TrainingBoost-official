@@ -14,7 +14,7 @@ export default function Contact() {
           Beszéljünk
         </h1>
         <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-          Írd le, milyen céljaid vannak, vagy egyeztetni szeretnél egy edzéssel kapcsolatban. Emailben hamarosan visszajelzek.
+          Írd meg, mi a célod, vagy miben segíthetek. E-mailben hamarosan visszajelzek.
         </p>
       </div>
 
@@ -28,7 +28,7 @@ export default function Contact() {
               <Mail className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-semibold text-sm">Email</h3>
+              <h3 className="font-semibold text-sm">E-mail</h3>
               <p className="text-sm text-muted-foreground truncate">szekely.zoltan92@gmail.com</p>
             </div>
           </a>
