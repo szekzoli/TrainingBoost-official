@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /app
+Disallow: /berlet/
 
 Sitemap: https://trainingboost.hu/sitemap.xml
