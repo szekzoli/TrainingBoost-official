@@ -1,4 +1,5 @@
-import { ArrowRight, CalendarDays, ChevronDown, Instagram, MessageCircle, Timer, Users } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, CalendarDays, ChevronDown, Instagram, MessageCircle, Play, Timer, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import {
@@ -45,9 +46,56 @@ const SEND = [
   },
 ];
 
+// A YouTube-lejátszó csak kattintásra töltődik be, a sütiket nem használó címről.
+function BoostVideo({ b }: { b: Boost }) {
+  const [playing, setPlaying] = useState(false);
+  if (!b.youtubeId && !b.instagramUrl) return null;
+  return (
+    <div className="mb-6">
+      {b.youtubeId && (
+        <div className="relative aspect-video overflow-hidden rounded-2xl bg-gradient-warm">
+          {playing ? (
+            <iframe
+              className="absolute inset-0 h-full w-full"
+              src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.youtubeId)}?autoplay=1&rel=0`}
+              title={`Heti Boost #${b.n} – ${b.name}`}
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowFullScreen
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPlaying(true)}
+              className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-center"
+              aria-label={`Videó lejátszása: Heti Boost #${b.n}`}
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-accent text-accent-foreground shadow-[var(--shadow-elegant)] transition group-hover:scale-105">
+                <Play className="h-7 w-7 translate-x-0.5" />
+              </span>
+              <span className="text-sm font-semibold">Így néz ki a három gyakorlat</span>
+              <span className="text-xs text-muted-foreground">A videó a YouTube-ról töltődik be</span>
+            </button>
+          )}
+        </div>
+      )}
+      {b.instagramUrl && (
+        <a
+          href={b.instagramUrl}
+          target="_blank"
+          rel="noreferrer"
+          className={`inline-flex items-center gap-2 text-sm font-semibold text-accent ${b.youtubeId ? 'mt-3' : ''}`}
+        >
+          <Instagram className="h-4 w-4" /> Nézd meg a videót Instagramon
+        </a>
+      )}
+    </div>
+  );
+}
+
 function Workout({ b, big = false }: { b: Boost; big?: boolean }) {
   return (
     <div>
+      <BoostVideo b={b} />
       {b.intro && <p className="text-muted-foreground">{b.intro}</p>}
       <ol className={`${b.intro ? 'mt-4' : ''} space-y-2`}>
         {b.work.map((w, i) => (
@@ -94,7 +142,9 @@ function Workout({ b, big = false }: { b: Boost; big?: boolean }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">Ahol két súly szerepel: nők / férfiak.</p>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Ahol súlytartomány szerepel, válassz olyat, amivel végig szép marad a mozdulat.
+      </p>
 
       <p className="mt-4 rounded-xl border border-dashed border-accent/40 bg-accent/5 px-4 py-3 text-sm">
         <strong>Eredmény:</strong> <span className="text-muted-foreground">{b.result}</span>

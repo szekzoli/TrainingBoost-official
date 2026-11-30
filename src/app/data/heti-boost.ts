@@ -3,6 +3,7 @@
 // ÚJ HETI BOOST FELVÉTELE: másold le az utolsó blokkot a lista végére, írd át a számot, a dátumot
 // (vasárnap, ÉÉÉÉ-HH-NN) és a tartalmat. Az oldal mindig azt mutatja aktuálisnak, amelyiknek a dátuma
 // a legutóbbi, de nem későbbi a mai napnál; a jövőbeli dátumúak nem látszanak, amíg el nem jön a napjuk.
+// VIDEÓ: ha van hozzá videó, írd a blokkba: youtubeId: 'a YouTube-link vége', és/vagy instagramUrl: 'a poszt linkje'.
 // ISMÉTLÉS: ha egy korábbit hozol vissza, vedd fel új számmal, és a `repeatOf` mezőbe írd a régi számát.
 
 export type HetiBoostRow = {
@@ -27,6 +28,10 @@ export type HetiBoost = {
   result: string;
   rows: HetiBoostRow[];
   repeatOf?: number;
+  /** A bemutató videó YouTube-azonosítója (a link vége: youtube.com/watch?v=EZ A RÉSZ). Az oldalon lejátszható. */
+  youtubeId?: string;
+  /** Az Instagram-poszt vagy reel linkje, ha oda került fel a videó. Gombként jelenik meg. */
+  instagramUrl?: string;
 };
 
 export const HETI_BOOST_INSTAGRAM = 'https://www.instagram.com/szekelyzoli_trainer/';
@@ -41,9 +46,9 @@ export const HETI_BOOSTS: HetiBoost[] = [
     work: ['10 wall ball', '10 cal evezés (Concept2)', '10 deadlift + állig húzás'],
     result: 'Teljes körök + a maradék ismétlés (pl. 4 kör + 12).',
     rows: [
-      { name: 'Wall ball', normal: '6 / 9 kg', easy: '3–4 kg, guggolás csak boxig' },
+      { name: 'Wall ball', normal: '6–9 kg', easy: '3–4 kg, guggolás csak boxig' },
       { name: 'Evezés', normal: '10 cal', easy: '8 cal' },
-      { name: 'Deadlift + állig húzás', normal: 'Kettlebell 16 / 24 kg', easy: 'Kettlebell 8–12 kg' },
+      { name: 'Deadlift + állig húzás', normal: 'Kettlebell 16–24 kg', easy: 'Kettlebell 8–12 kg' },
     ],
   },
   {
@@ -55,9 +60,9 @@ export const HETI_BOOSTS: HetiBoost[] = [
     work: ['Thruster', 'Fekvőtámasz', 'Kettlebell swing'],
     result: 'Az időd. Ha lejár a 12 perc: „CAP” és hány ismétlés maradt.',
     rows: [
-      { name: 'Thruster', normal: '2 × 7,5 / 2 × 12,5 kg kézisúlyzó', easy: '2 × 4–5 kg, vagy 15-12-9 ismétlés' },
+      { name: 'Thruster', normal: '2 kézisúlyzó, egyenként 7,5–12,5 kg', easy: '2 × 4–5 kg, vagy 15-12-9 ismétlés' },
       { name: 'Fekvőtámasz', normal: 'teljes', easy: 'boxra támaszkodva' },
-      { name: 'Kettlebell swing', normal: '12 / 20 kg', easy: '8 kg, vagy kettlebell deadlift' },
+      { name: 'Kettlebell swing', normal: '12–20 kg', easy: '8 kg, vagy kettlebell deadlift' },
     ],
   },
   {
@@ -71,7 +76,7 @@ export const HETI_BOOSTS: HetiBoost[] = [
     rows: [
       { name: 'Evezés', normal: '12 cal', easy: '9 cal' },
       { name: 'Burpee', normal: 'teljes, ugrással', easy: 'lépve hátra-előre, ugrás nélkül, 6–8 db' },
-      { name: 'Kettlebell swing', normal: '12 / 20 kg', easy: '8 kg, 12 db' },
+      { name: 'Kettlebell swing', normal: '12–20 kg', easy: '8 kg, 12 db' },
     ],
   },
   {
@@ -84,8 +89,8 @@ export const HETI_BOOSTS: HetiBoost[] = [
     result: 'A pár közös ideje.',
     rows: [
       { name: 'Ismétlések', normal: '100 / 80 / 60', easy: '70 / 50 / 40' },
-      { name: 'Wall ball', normal: '6 / 9 kg', easy: '3–4 kg' },
-      { name: 'Dobozra lépés', normal: '2 kézisúlyzóval (2 × 6 / 2 × 10 kg)', easy: 'súly nélkül, alacsonyabb box' },
+      { name: 'Wall ball', normal: '6–9 kg', easy: '3–4 kg' },
+      { name: 'Dobozra lépés', normal: '2 kézisúlyzóval (egyenként 6–10 kg)', easy: 'súly nélkül, alacsonyabb box' },
     ],
   },
   {
@@ -97,9 +102,9 @@ export const HETI_BOOSTS: HetiBoost[] = [
     work: ['Ball slam', 'Battle rope', 'Goblet guggolás'],
     result: 'A ball slamek és a guggolások összes ismétlése.',
     rows: [
-      { name: 'Ball slam', normal: '6 / 9 kg', easy: '4 kg, vagy térdelő ball slam' },
+      { name: 'Ball slam', normal: '6–9 kg', easy: '4 kg, vagy térdelő ball slam' },
       { name: 'Battle rope', normal: 'váltott, végig guggolásban', easy: 'váltott, állva, kisebb hullám' },
-      { name: 'Goblet guggolás', normal: 'Kettlebell 12 / 20 kg', easy: 'Kettlebell 8 kg, vagy boxra ülés' },
+      { name: 'Goblet guggolás', normal: 'Kettlebell 12–20 kg', easy: 'Kettlebell 8 kg, vagy boxra ülés' },
     ],
   },
   {
@@ -124,7 +129,7 @@ export const HETI_BOOSTS: HetiBoost[] = [
     work: ['Kettlebell deadlift', 'Fekvőtámasz', 'Box jump'],
     result: 'Az utolsó teljes kör ismétlésszáma + a maradék (pl. 12-es kör + 7).',
     rows: [
-      { name: 'Kettlebell deadlift', normal: '16 / 24 kg', easy: '12 kg' },
+      { name: 'Kettlebell deadlift', normal: '16–24 kg', easy: '12 kg' },
       { name: 'Fekvőtámasz', normal: 'teljes', easy: 'boxra támaszkodva' },
       { name: 'Box jump', normal: 'ugrás fel, lelépés', easy: 'dobozra lépés váltott lábbal' },
     ],
@@ -138,7 +143,7 @@ export const HETI_BOOSTS: HetiBoost[] = [
     result: 'Az időd.',
     rows: [
       { name: 'Evezés', normal: '250 m', easy: '200 m' },
-      { name: 'Kettlebell swing', normal: '12 / 20 kg', easy: '8 kg' },
+      { name: 'Kettlebell swing', normal: '12–20 kg', easy: '8 kg' },
       { name: 'TRX evezés', normal: 'lábak előrébb, majdnem vízszintes test', easy: 'lábak hátrébb, függőlegesebb test' },
     ],
   },
@@ -151,7 +156,7 @@ export const HETI_BOOSTS: HetiBoost[] = [
     result: 'Teljes körök + a maradék ismétlés.',
     rows: [
       { name: 'Gumikerék', normal: '5 forgatás', easy: 'helyette 10 kettlebell deadlift (16 kg)' },
-      { name: 'Ball slam', normal: '6 / 9 kg', easy: '4 kg' },
+      { name: 'Ball slam', normal: '6–9 kg', easy: '4 kg' },
       { name: 'Guggolás', normal: 'teljes mélység, vagy 15 guggolásból felugrás', easy: 'boxra ülés' },
     ],
   },
@@ -165,7 +170,7 @@ export const HETI_BOOSTS: HetiBoost[] = [
     result: 'Az időd.',
     rows: [
       { name: 'Evezés', normal: '30-20-10 cal', easy: '20-15-10 cal' },
-      { name: 'Wall ball', normal: '6 / 9 kg', easy: '3–4 kg, 20-15-10' },
+      { name: 'Wall ball', normal: '6–9 kg', easy: '3–4 kg, 20-15-10' },
       { name: 'Kitörés séta', normal: '2 kézisúlyzóval', easy: 'súly nélkül' },
     ],
   },

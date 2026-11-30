@@ -12,7 +12,6 @@ const nav = [
   { to: "/personal-training", label: "Személyi edzés" },
   { to: "/heti-boost", label: "Heti Boost" },
   { to: "/core-boost", label: "Core Boost" },
-  { to: "/outdoor-training", label: "Kültéri edzés" },
   { to: "/contact", label: "Kapcsolat" },
 ] as const;
 
@@ -132,6 +131,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <li><Link to="/core-boost" className="hover:text-foreground">Core Boost</Link></li>
               <li><Link to="/mai-meglepetes" className="hover:text-foreground">Mai meglepetés</Link></li>
               <li><Link to="/otthoni-edzesek" className="hover:text-foreground">Otthoni edzések</Link></li>
+              <li><Link to="/outdoor-training" className="hover:text-foreground">Kültéri edzés</Link></li>
               <li><Link to="/contact" className="hover:text-foreground">Kapcsolat</Link></li>
             </ul>
           </div>
