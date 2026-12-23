@@ -32,11 +32,11 @@ const DAYS: { title: string; exercises: DemoExercise[] }[] = [
   {
     title: 'A nap – teljes test',
     exercises: [
-      { name: 'Lábtoló gép', equipment: 'Gép', rest: 90, technique: 'Talp vállszélesen, a derék végig a támlán. Addig engedd le, amíg a medencéd nem billen el, a térd a lábfej irányába mozog.' },
-      { name: 'Mellnyomó gép (chest press)', equipment: 'Gép', rest: 90, technique: 'Az ülést úgy állítsd be, hogy a fogantyú mellközép magasságban legyen. Lapockák hátrahúzva, a váll nem jön előre.' },
-      { name: 'Evezés ülve kábeles gépen', equipment: 'Kábel / csiga', rest: 90, technique: 'Egyenes hát, stabil törzs. Könyökkel húzz hátra, a végén zárd össze a lapockákat, majd lassan engedd vissza.' },
-      { name: 'Deadlift rúddal', equipment: 'Rúd', reps: '8', rest: 120, technique: 'A rúd a lábfej közepe fölött, közel a sípcsonthoz. Egyenes hát, feszes törzs: a talajt told el magadtól, a rúd végig a lábad mentén halad.' },
-      { name: 'Fitball kigördülés', equipment: 'Saját testsúly', reps: '10', rest: 60, technique: 'Térdelésből, alkarral a labdán gördülj előre. Has és farizom feszes, csak addig menj, amíg a derekad nem esik be.' },
+      { name: 'Lábtoló gép', equipment: 'Gép', rest: 90, technique: 'Talp vállszélesen, a derék végig a támlán. Addig engedd le, amíg a medencéd nem billen el, a térd a lábfej irányába mozog.', video: 'https://youtube.com/shorts/lg97TlowYUY' },
+      { name: 'Mellnyomó gép (chest press)', equipment: 'Gép', rest: 90, technique: 'Az ülést úgy állítsd be, hogy a fogantyú mellközép magasságban legyen. Lapockák hátrahúzva, a váll nem jön előre.', video: 'https://youtube.com/shorts/KWVVhEHVunk' },
+      { name: 'Evezés ülve kábeles gépen', equipment: 'Kábel / csiga', rest: 90, technique: 'Egyenes hát, stabil törzs. Könyökkel húzz hátra, a végén zárd össze a lapockákat, majd lassan engedd vissza.', video: 'https://youtube.com/shorts/5S3aVRt25E0' },
+      { name: 'Deadlift rúddal', equipment: 'Rúd', reps: '8', rest: 120, technique: 'A rúd a lábfej közepe fölött, közel a sípcsonthoz. Egyenes hát, feszes törzs: a talajt told el magadtól, a rúd végig a lábad mentén halad.', video: 'https://youtube.com/shorts/0qKkFkJYkYE' },
+      { name: 'Fitball kigördülés', equipment: 'Saját testsúly', reps: '10', rest: 60, technique: 'Térdelésből, alkarral a labdán gördülj előre. Has és farizom feszes, csak addig menj, amíg a derekad nem esik be.', video: 'https://youtube.com/shorts/Ne0MnpC4o3Y' },
     ],
   },
   {
