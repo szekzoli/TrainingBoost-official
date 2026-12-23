@@ -35,8 +35,8 @@ const DAYS: { title: string; exercises: DemoExercise[] }[] = [
       { name: 'Lábtoló gép', equipment: 'Gép', rest: 90, technique: 'Talp vállszélesen, a derék végig a támlán. Addig engedd le, amíg a medencéd nem billen el, a térd a lábfej irányába mozog.' },
       { name: 'Mellnyomó gép (chest press)', equipment: 'Gép', rest: 90, technique: 'Az ülést úgy állítsd be, hogy a fogantyú mellközép magasságban legyen. Lapockák hátrahúzva, a váll nem jön előre.' },
       { name: 'Evezés ülve kábeles gépen', equipment: 'Kábel / csiga', rest: 90, technique: 'Egyenes hát, stabil törzs. Könyökkel húzz hátra, a végén zárd össze a lapockákat, majd lassan engedd vissza.' },
-      { name: 'Román felhúzás (RDL) kézisúlyzóval', equipment: 'Kézisúlyzó', rest: 90, technique: 'Enyhén hajlított térd, a csípőt told hátra. A súly a comb előtt halad, a hát végig egyenes.' },
-      { name: 'Plank', equipment: 'Saját testsúly', reps: '30 mp', rest: 60, technique: 'Könyök a váll alatt, farizom és has feszes, a derék nem esik be. Lélegezz folyamatosan.' },
+      { name: 'Deadlift rúddal', equipment: 'Rúd', reps: '8', rest: 120, technique: 'A rúd a lábfej közepe fölött, közel a sípcsonthoz. Egyenes hát, feszes törzs: a talajt told el magadtól, a rúd végig a lábad mentén halad.' },
+      { name: 'Fitball kigördülés', equipment: 'Saját testsúly', reps: '10', rest: 60, technique: 'Térdelésből, alkarral a labdán gördülj előre. Has és farizom feszes, csak addig menj, amíg a derekad nem esik be.' },
     ],
   },
   {
