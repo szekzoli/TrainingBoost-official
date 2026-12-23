@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 import { openConsentSettings } from '../../lib/consent';
 import { CookieBanner } from './CookieBanner';
-import { PAGE_META } from '../data/page-meta';
+import { isLive, PAGE_META } from '../data/page-meta';
 
 const nav = [
   { to: "/", label: "Főoldal" },
@@ -13,7 +13,7 @@ const nav = [
   { to: "/heti-boost", label: "Heti Boost" },
   { to: "/core-boost", label: "Core Boost" },
   { to: "/contact", label: "Kapcsolat" },
-] as const;
+].filter((n) => isLive(n.to));
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -127,10 +127,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li><Link to="/morning-boost" className="hover:text-foreground">Morning Boost</Link></li>
               <li><Link to="/personal-training" className="hover:text-foreground">Személyi edzés</Link></li>
-              <li><Link to="/heti-boost" className="hover:text-foreground">Heti Boost</Link></li>
-              <li><Link to="/core-boost" className="hover:text-foreground">Core Boost</Link></li>
-              <li><Link to="/mai-meglepetes" className="hover:text-foreground">Mai meglepetés</Link></li>
-              <li><Link to="/otthoni-edzesek" className="hover:text-foreground">Otthoni edzések</Link></li>
+              {isLive('/heti-boost') && <li><Link to="/heti-boost" className="hover:text-foreground">Heti Boost</Link></li>}
+              {isLive('/core-boost') && <li><Link to="/core-boost" className="hover:text-foreground">Core Boost</Link></li>}
+              {isLive('/mai-meglepetes') && <li><Link to="/mai-meglepetes" className="hover:text-foreground">Mai meglepetés</Link></li>}
+              {isLive('/otthoni-edzesek') && <li><Link to="/otthoni-edzesek" className="hover:text-foreground">Otthoni edzések</Link></li>}
               <li><Link to="/outdoor-training" className="hover:text-foreground">Kültéri edzés</Link></li>
               <li><Link to="/contact" className="hover:text-foreground">Kapcsolat</Link></li>
             </ul>

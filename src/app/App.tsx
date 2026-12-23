@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import MorningBoost from './pages/MorningBoost';
 import PersonalTraining from './pages/PersonalTraining';
 import TrainingPlan from './pages/TrainingPlan';
+import { isLive } from './data/page-meta';
 // import OnlinePrograms from './pages/OnlinePrograms';
 import OutdoorTraining from './pages/OutdoorTraining';
 import Contact from './pages/Contact';
@@ -58,10 +59,10 @@ export default function App() {
         <Route path="/edzesterv" element={<Layout><TrainingPlan /></Layout>} />
         {/* <Route path="/online-programs" element={<Layout><OnlinePrograms /></Layout>} /> */}
         <Route path="/outdoor-training" element={<Layout><OutdoorTraining /></Layout>} />
-        <Route path="/heti-boost" element={<Layout><Suspense fallback={<PageFallback />}><HetiBoost /></Suspense></Layout>} />
-        <Route path="/core-boost" element={<Layout><Suspense fallback={<PageFallback />}><CoreBoost /></Suspense></Layout>} />
-        <Route path="/mai-meglepetes" element={<Layout><Suspense fallback={<PageFallback />}><MaiMeglepetes /></Suspense></Layout>} />
-        <Route path="/otthoni-edzesek" element={<Layout><Suspense fallback={<PageFallback />}><OtthoniEdzesek /></Suspense></Layout>} />
+        {isLive('/heti-boost') && <Route path="/heti-boost" element={<Layout><Suspense fallback={<PageFallback />}><HetiBoost /></Suspense></Layout>} />}
+        {isLive('/core-boost') && <Route path="/core-boost" element={<Layout><Suspense fallback={<PageFallback />}><CoreBoost /></Suspense></Layout>} />}
+        {isLive('/mai-meglepetes') && <Route path="/mai-meglepetes" element={<Layout><Suspense fallback={<PageFallback />}><MaiMeglepetes /></Suspense></Layout>} />}
+        {isLive('/otthoni-edzesek') && <Route path="/otthoni-edzesek" element={<Layout><Suspense fallback={<PageFallback />}><OtthoniEdzesek /></Suspense></Layout>} />}
         <Route path="/contact" element={<Layout><Contact /></Layout>} />
         <Route path="/adatkezeles" element={<Layout><Privacy /></Layout>} />
         <Route

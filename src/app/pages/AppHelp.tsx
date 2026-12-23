@@ -1,6 +1,7 @@
 // „Hogyan használd”: az edzésnapló használata témánként, lenyitható részekben. Bármikor elérhető
 // (fejléc ? ikon, Beállítások). A kis minták az app saját elemeinek egyszerűsített másai.
 import { Link } from 'react-router-dom';
+import { CHALLENGES } from '../components/app/challenge';
 import { OPERATOR } from '../../lib/site-info';
 import { Check, ChevronDown, ChevronLeft, Pause, Play, Share2, Square, Timer, X } from 'lucide-react';
 
@@ -223,16 +224,18 @@ export default function AppHelp() {
           </Ul>
         </Topic>
 
-        <Topic title="Összefoglaló és havi kihívás">
+        <Topic title={CHALLENGES.length ? 'Összefoglaló és havi kihívás' : 'Összefoglaló az edzés után'}>
           <Ul>
             <li>
               Az edzés lezárása után összefoglalót kapsz: edzésidő, kész sorozatok, új rekordok, és hogy miben
               voltál jobb, mint legutóbb. A lezárt edzésnél az <b>Összefoglaló</b> gombbal később is megnyithatod.
             </li>
-            <li>
-              Ha az adott hónapra van kihívás, a kezdőlapon látod, hol tartasz (pl. 5 / 12 edzés). A hónapban
-              lezárt edzéseid számítanak, az ismételt alkalmak is. Ha megvan, meg is oszthatod.
-            </li>
+            {CHALLENGES.length > 0 && (
+              <li>
+                Ha az adott hónapra van kihívás, a kezdőlapon látod, hol tartasz (pl. 5 / 12 edzés). A hónapban
+                lezárt edzéseid számítanak, az ismételt alkalmak is. Ha megvan, meg is oszthatod.
+              </li>
+            )}
           </Ul>
         </Topic>
 

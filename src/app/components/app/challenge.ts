@@ -15,7 +15,8 @@ export type ChallengeConfig = {
 };
 
 export const CHALLENGES: ChallengeConfig[] = [
-  { month: '2026-12', goal: 12, title: 'Decemberi kihívás' },
+  // Egyelőre kikapcsolva. Bekapcsolás: ilyen sor, // nélkül:
+  // { month: '2026-12', goal: 12, title: 'Decemberi kihívás' },
 ];
 
 export type ChallengeState = ChallengeConfig & {

@@ -54,7 +54,10 @@ function staticMeta(): Plugin {
         readFileSync(path.resolve(__dirname, 'src/app/data/page-meta.json'), 'utf8'),
       ) as Record<string, { title: string; description: string }>;
       const home = meta['/'];
-      const routes = Object.keys(meta);
+      const hidden = JSON.parse(
+        readFileSync(path.resolve(__dirname, 'src/app/data/rejtett-oldalak.json'), 'utf8'),
+      ) as string[];
+      const routes = Object.keys(meta).filter((r) => !hidden.includes(r));
       for (const route of routes) {
         if (route === '/') continue;
         const m = meta[route];
