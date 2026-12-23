@@ -1,10 +1,11 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import MorningBoost from './pages/MorningBoost';
 import PersonalTraining from './pages/PersonalTraining';
+import TrainingPlan from './pages/TrainingPlan';
 // import OnlinePrograms from './pages/OnlinePrograms';
 import OutdoorTraining from './pages/OutdoorTraining';
 import Contact from './pages/Contact';
@@ -38,6 +39,14 @@ function PageFallback() {
   return <div className="min-h-[60vh]" aria-hidden="true" />;
 }
 
+// A Black Doorban kint lévő plakát QR-kódja a /personal-training#edzesterv címre mutat: ez a cím mindig
+// az edzésterv oldalára vigyen (a # utáni részt csak a böngésző látja, ezért itt kell átirányítani).
+function PersonalTrainingRoute() {
+  const { hash } = useLocation();
+  if (hash === '#edzesterv') return <Navigate to="/edzesterv" replace />;
+  return <Layout><PersonalTraining /></Layout>;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -45,7 +54,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout><HomePage /></Layout>} />
         <Route path="/morning-boost" element={<Layout><MorningBoost /></Layout>} />
-        <Route path="/personal-training" element={<Layout><PersonalTraining /></Layout>} />
+        <Route path="/personal-training" element={<PersonalTrainingRoute />} />
+        <Route path="/edzesterv" element={<Layout><TrainingPlan /></Layout>} />
         {/* <Route path="/online-programs" element={<Layout><OnlinePrograms /></Layout>} /> */}
         <Route path="/outdoor-training" element={<Layout><OutdoorTraining /></Layout>} />
         <Route path="/heti-boost" element={<Layout><Suspense fallback={<PageFallback />}><HetiBoost /></Suspense></Layout>} />

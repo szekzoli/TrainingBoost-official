@@ -15,6 +15,7 @@ import {
   AlertDialogTrigger,
 } from '../components/ui/alert-dialog';
 import { useSession } from '../components/app/session';
+import { DEMO_CODE } from '../../lib/demo';
 import { usePrefs, type HrMode, type ThemePref } from '../components/app/prefs';
 import { CalendarReminderCard } from '../components/app/CalendarReminderCard';
 import { canPromptInstall, inAppBrowser, isStandalone, promptInstall, subscribeInstall } from '../components/app/install-prompt';
@@ -35,6 +36,7 @@ const HR_MODES: { value: HrMode; label: string }[] = [
 export default function AppSettings() {
   const { deleteMyData, code } = useSession();
   const navigate = useNavigate();
+  const demo = code === DEMO_CODE;
   const [copied, setCopied] = useState(false);
   const canInstall = useSyncExternalStore(subscribeInstall, canPromptInstall, () => false);
   const installed = isStandalone();
@@ -233,7 +235,7 @@ export default function AppSettings() {
         )}
       </section>
 
-      {link && (
+      {link && !demo && (
         <section className="space-y-3 rounded-[14px] border border-app-line p-4">
           <h2 className="font-semibold">A saját linked</h2>
           <p className="text-sm leading-relaxed text-app-navy/80">
@@ -260,8 +262,9 @@ export default function AppSettings() {
       <section className="space-y-2 rounded-[14px] border border-app-line p-4">
         <h2 className="font-semibold">Adatkezelés</h2>
         <p className="text-sm leading-relaxed text-app-navy/80">
-          Az edzésnaplódat (súlyok, ismétlések, jegyzetek, testsúly) kizárólag a te edzéseid követésére
-          tárolom, az Európai Unión belül. A hozzájárulásodat bármikor visszavonhatod az adataid törlésével.
+          {demo
+            ? 'A mintaterv naplója csak ezen a telefonon, a böngésződben tárolódik, hozzám nem kerül el. Ha törlöd a böngésző adatait, a minta naplója is törlődik.'
+            : 'Az edzésnaplódat (súlyok, ismétlések, jegyzetek, testsúly) kizárólag a te edzéseid követésére tárolom, az Európai Unión belül. A hozzájárulásodat bármikor visszavonhatod az adataid törlésével.'}
         </p>
         <p className="text-sm">
           <a href="/adatkezeles#edzesnaplo" target="_blank" rel="noopener" className="font-semibold text-app-ink underline underline-offset-2">
@@ -274,7 +277,9 @@ export default function AppSettings() {
       <section className="space-y-3 rounded-[14px] border border-app-line p-4">
         <h2 className="font-semibold">Adataim törlése</h2>
         <p className="text-sm leading-relaxed text-app-navy/80">
-          Végleg törli az összes naplóadatodat és a hozzáférésedet is. Ez nem visszavonható.
+          {demo
+            ? 'Törli a mintatervbe beírt adataidat erről a telefonról. Ez nem visszavonható.'
+            : 'Végleg törli az összes naplóadatodat és a hozzáférésedet is. Ez nem visszavonható.'}
         </p>
         <AlertDialog>
           <AlertDialogTrigger asChild>
@@ -290,7 +295,9 @@ export default function AppSettings() {
             <AlertDialogHeader>
               <AlertDialogTitle>Biztosan törlöd az adataidat?</AlertDialogTitle>
               <AlertDialogDescription>
-                Minden naplózott edzésed és a hozzáférésed is megszűnik, a linked nem fog működni.
+                {demo
+                  ? 'A mintatervbe beírt edzéseid törlődnek erről a telefonról.'
+                  : 'Minden naplózott edzésed és a hozzáférésed is megszűnik, a linked nem fog működni.'}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

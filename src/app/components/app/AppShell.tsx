@@ -8,6 +8,7 @@ import { PrefsProvider, usePrefs } from './prefs';
 import { RestTimerProvider, useRestTimer } from './RestTimer';
 import { SessionProvider, useSession } from './session';
 import { todayIso } from './dates';
+import { closeDemoTab, DEMO_CODE } from '../../../lib/demo';
 import { isInProgress, lastSetAt } from './workout-time';
 
 // 2. Az /app oldalak: noindex + no-referrer (az index.html korán beteszi, itt SPA-navigációra is biztosítjuk).
@@ -204,6 +205,25 @@ function OfflineBar() {
   );
 }
 
+/** A mintaterv jelzése: mi ez, hová kerül az adat, és hogyan kérhet saját tervet. */
+function DemoBar() {
+  const { code } = useSession();
+  if (code !== DEMO_CODE) return null;
+  return (
+    <div data-demo-bar className="border-b border-app-navy/15 bg-app-mint text-app-ink">
+      <div className="mx-auto flex max-w-md items-center gap-3 px-4 py-2 text-xs">
+        <span className="flex-1">
+          <span className="block font-semibold">Ez egy mintaterv</span>
+          Amit beírsz, csak ezen a telefonon marad.
+        </span>
+        <Link to="/edzesterv#apply" className="rounded-[8px] bg-app-ink px-3 py-2 font-semibold text-white" onClick={closeDemoTab}>
+          Sajátot kérek
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 /**
  * „Edzés folyamatban” sáv: ha van elkezdett, le nem zárt mai edzés, és nem annak az oldalán vagyunk,
  * alul egy keskeny sáv visz vissza. Amíg számláló fut, az ő sávja látszik (az is visszavisz).
@@ -298,6 +318,7 @@ function Frame() {
             </nav>
           </div>
           <OfflineBar />
+          <DemoBar />
         </header>
         <main className="mx-auto max-w-md px-4 pb-28 pt-6">
           <Gate />

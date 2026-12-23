@@ -19,6 +19,7 @@ import {
   saveWeights,
   type Op,
 } from './offline';
+import { closeDemoTab, DEMO_CODE, hasDemoData, isDemoTab, openDemoTab } from '../../../lib/demo';
 import { isoDay } from './dates';
 import { attemptOf, currentLog, isEmptyLog } from './plan-utils';
 import { inAppBrowser } from './install-prompt';
@@ -117,7 +118,10 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   //   a kódot is átvigye (a Safari / Chrome tárolója külön van, ott még nem ismerjük a kódot).
   const keepUrl = new URLSearchParams(useLocation().search).has('telepites') || inAppBrowser() !== null;
 
-  const [code, setCode] = useState<string | null>(() => storeGet(CODE_KEY));
+  const [code, setCode] = useState<string | null>(() =>
+    // A minta csak ezen a lapon él; saját kód nélkül az elkezdett mintanapló folytatódik
+    isDemoTab() ? DEMO_CODE : (storeGet(CODE_KEY) ?? (hasDemoData() ? DEMO_CODE : null)),
+  );
   const [status, setStatus] = useState<SessionStatus>(code ? 'loading' : 'nocode');
   const [plan, setPlan] = useState<PlanData | null>(null);
   const [logs, setLogs] = useState<WorkoutLog[]>([]);
@@ -154,7 +158,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     Promise.all([appApi.getPlan(code), appApi.getLogs(code)])
       .then(([p, l]) => {
         if (cancelled) return;
-        storeSet(CODE_KEY, code);
+        if (code === DEMO_CODE) {
+          openDemoTab();
+        } else {
+          closeDemoTab();
+          storeSet(CODE_KEY, code);
+        }
         setPlan(p);
         // Ha net nélkül rögzített módosítás vár, a helyi naplót tartjuk meg (abban már benne vannak),
         // és küldés után újratöltjük a szerverről.
@@ -205,12 +214,13 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   }, [code, reloadTick]);
 
   const ensureConsent = useCallback((): Promise<boolean> => {
+    if (code === DEMO_CODE) return Promise.resolve(true); // a minta adatai nem hagyják el a telefont
     if (storeGet(CONSENT_KEY) === CONSENT_VERSION) return Promise.resolve(true);
     return new Promise<boolean>((resolve) => {
       consentResolver.current = resolve;
       setConsentOpen(true);
     });
-  }, []);
+  }, [code]);
 
   const acceptConsent = useCallback(async () => {
     if (!code) return;
@@ -585,6 +595,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const deleteMyData = useCallback(async () => {
     if (!code) return;
     await appApi.deleteMyData(code);
+    if (code === DEMO_CODE) {
+      closeDemoTab();
+      navigate('/edzesterv', { replace: true });
+      return;
+    }
     clearOffline();
     storeRemove(CODE_KEY);
     storeRemove(CONSENT_KEY);

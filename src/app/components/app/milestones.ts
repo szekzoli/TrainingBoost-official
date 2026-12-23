@@ -1,6 +1,7 @@
 // Mérföldkövek: a naplóból számolva (nem kell hozzá külön adat a szerveren).
 // Az elért mérföldköveket a Haladás oldal mutatja; az újonnan elérteket egy rövid üzenet jelzi.
 import type { BodyWeight, PlanData, WorkoutLog } from '../../../lib/app-api';
+import { DEMO_CODE } from '../../../lib/demo';
 import { isSetDone } from './plan-utils';
 
 export type Milestone = {
@@ -167,11 +168,13 @@ export function computeMilestones(plan: PlanData, logs: WorkoutLog[], weights: B
 }
 
 const SEEN_KEY = 'tb_app_milestones_v1';
+/** A minta külön kulcsot kap, hogy a valódi terv listáját ne írja felül. */
+const seenKey = (code: string) => (code === DEMO_CODE ? 'tb_demo_milestones_v1' : SEEN_KEY);
 
 /** Az eddig már jelzett mérföldkövek (kódonként), hogy ugyanazt ne mutassuk kétszer. */
 export function loadSeen(code: string): Set<string> | null {
   try {
-    const raw = localStorage.getItem(SEEN_KEY);
+    const raw = localStorage.getItem(seenKey(code));
     if (!raw) return null;
     const v = JSON.parse(raw) as { code: string; ids: string[] };
     return v.code === code ? new Set(v.ids) : null;
@@ -182,7 +185,7 @@ export function loadSeen(code: string): Set<string> | null {
 
 export function saveSeen(code: string, ids: Set<string>) {
   try {
-    localStorage.setItem(SEEN_KEY, JSON.stringify({ code, ids: [...ids] }));
+    localStorage.setItem(seenKey(code), JSON.stringify({ code, ids: [...ids] }));
   } catch {
     /* nincs tároló: legfeljebb újra megjelenik */
   }

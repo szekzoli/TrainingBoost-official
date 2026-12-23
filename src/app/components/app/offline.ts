@@ -1,6 +1,7 @@
 // Offline működés: a terv és a napló helyi másolata, és a net nélkül rögzített műveletek várólistája.
 // Minden a böngésző localStorage-ában van, a személyes kódhoz kötve (másik kóddal belépve nem keveredik).
 import type { PlanData, WorkoutLog } from '../../../lib/app-api';
+import { DEMO_CODE } from '../../../lib/demo';
 
 const CACHE_KEY = 'tb_app_cache_v1';
 const OUTBOX_KEY = 'tb_app_outbox_v1';
@@ -57,6 +58,7 @@ export function loadCache(code: string): { plan: PlanData; logs: WorkoutLog[] } 
 }
 
 export function saveCache(code: string, plan: PlanData, logs: WorkoutLog[]) {
+  if (code === DEMO_CODE) return; // a minta ne írja felül a valódi terv helyi adatait
   write(CACHE_KEY, { code, plan, logs, at: new Date().toISOString() });
 }
 
@@ -66,6 +68,7 @@ export function loadOutbox(code: string): Op[] {
 }
 
 export function saveOutbox(code: string, ops: Op[]) {
+  if (code === DEMO_CODE) return; // a minta ne írja felül a valódi terv helyi adatait
   if (ops.length === 0) {
     try {
       localStorage.removeItem(OUTBOX_KEY);
@@ -100,5 +103,6 @@ export function loadWeights(code: string): { measured_on: string; weight_kg: num
 }
 
 export function saveWeights(code: string, items: { measured_on: string; weight_kg: number }[]) {
+  if (code === DEMO_CODE) return; // a minta ne írja felül a valódi terv helyi adatait
   write(WEIGHTS_KEY, { code, items });
 }

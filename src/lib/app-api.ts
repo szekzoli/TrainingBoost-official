@@ -1,4 +1,5 @@
 import { getSupabase } from './supabase';
+import { DEMO_CODE, demoRpc } from './demo';
 
 export const CONSENT_VERSION = '2026-10';
 
@@ -78,6 +79,8 @@ export class AppApiError extends Error {
 }
 
 async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
+  // Nyilvános mintaterv: minden a telefonon marad, a szervert nem hívjuk
+  if (args.p_code === DEMO_CODE) return structuredClone(demoRpc(fn, args)) as T;
   let supabase;
   try {
     supabase = getSupabase();

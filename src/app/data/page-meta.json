@@ -11,6 +11,10 @@
     "title": "Személyi edzés — Training Boost — Székely Zoli",
     "description": "Személyi edzés, páros edzés és személyre szabott edzésterv Vácon. Célhoz igazított, felépített edzés, saját edzésnapló appal."
   },
+  "/edzesterv": {
+    "title": "Edzésterv neked — Training Boost — Székely Zoli",
+    "description": "Személyre szabott edzésterv a Black Door eszközeire szabva, a telefonodon. Próbáld ki a mintatervet ingyen, regisztráció nélkül."
+  },
   "/heti-boost": {
     "title": "Heti Boost — Training Boost — Székely Zoli",
     "description": "Minden vasárnap egy új, rövid edzés: 3 egyszerű gyakorlat, 10–15 perc, normál és könnyített változatban. Csináld meg, és küldd el az eredményed!"
